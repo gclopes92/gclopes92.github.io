@@ -227,3 +227,36 @@ footer ul{margin:0;padding:0;list-style:none}
 .linklist li:last-child{border-bottom:0}
 .linklist a{font:500 18px/1.35 "Cormorant Garamond",Georgia,serif;display:block}
 .linklist span{display:block;font:13px/1.6 system-ui,sans-serif;color:var(--muted);margin-top:3px}
+
+
+/* ── o livro: capa e contracapa da edição impressa ──────────── */
+.livro{display:grid;grid-template-columns:320px minmax(0,1fr);gap:56px;align-items:center}
+.livro-palco{perspective:1600px}
+.livro-volume{position:relative;aspect-ratio:2/3;transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.3,.1,.2,1)}
+.livro-volume[data-lado="verso"]{transform:rotateY(180deg)}
+.livro-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  cursor:zoom-in;box-shadow:0 1px 2px rgba(28,26,22,.35),0 16px 34px rgba(28,26,22,.28)}
+.livro-face img{width:100%;height:100%;object-fit:cover}
+.livro-face.verso{transform:rotateY(180deg)}
+.livro-dados h3{font-size:clamp(30px,3.4vw,40px);font-weight:400;line-height:1.12;margin:0 0 6px}
+.livro-dados h3 span{display:block;font-size:.62em;font-style:italic;color:var(--muted);margin-top:4px}
+.livro-autor{margin:0 0 8px}
+.livro-acoes{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
+.btn.escuro{background:none;color:var(--accent);border-color:var(--accent);cursor:pointer}
+.btn.escuro:hover{background:var(--paper-2)}
+.livro-imprensa{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.lupa{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:#14110d;color:#f3ead7}
+.lupa[open]{display:flex;flex-direction:column}
+.lupa-barra{display:flex;justify-content:flex-end;gap:10px;padding:10px 14px;flex:none}
+.lupa-barra .btn{background:none;cursor:pointer;padding:10px 16px}
+.lupa-barra .btn:hover{background:rgba(243,234,215,.12)}
+.lupa-folha{flex:1;overflow:auto;padding:0 14px 20px}
+.lupa-folha img{width:min(917px,100%);min-width:660px;max-width:none;margin:0 auto}
+.lupa-folha.frente img{width:auto;min-width:0;max-width:100%;max-height:100%}
+@media (max-width:760px){
+  .livro{grid-template-columns:1fr;gap:30px}
+  .livro-palco{width:min(280px,100%);margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){.livro-volume{transition:none}}
